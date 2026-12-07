@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enchanted Library</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="magic-glow"></div>
+
+<!-- Navigation -->
+
+<nav class="navbar">
+    <div class="logo">✦ Enchanted Library</div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#statistics">Statistics</a>
+        <a href="#addBook">Add Book</a>
+        <a href="#collection">Books</a>
+    </div>
+</nav>
+
+<main>
+
+    <!-- Welcome section -->
+
+    <header id="home" class="hero">
+
+        <div class="hero-decoration">✧ ☾ ✧</div>
+
+        <span class="eyebrow">
+            YOUR PERSONAL MAGICAL LIBRARY
+        </span>
+
+        <h1>Enchanted Library</h1>
+
+        <p>
+            Every book is a doorway to another world.
+            Discover stories and create your own reading adventure.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#addBook" class="primary-button">
+                + Add a new book
+            </a>
+        </div>
+
+    </header>
+
+    <!-- Reading statistics -->
+
+    <section id="statistics" class="glass-panel">
+
+        <div class="section-heading">
+            <span class="eyebrow">YOUR JOURNEY</span>
+            <h2>✦ Reading Statistics</h2>
+            <p>Discover your reading progress.</p>
+        </div>
+
+        <div id="summary" class="stats"></div>
+
+        <div class="progress-container">
+
+            <div class="progress-heading">
+                <h3>Reading Progress</h3>
+                <span id="progressPercent">0%</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+
+        </div>
+
+        <div id="readingChart" class="reading-chart"></div>
+
+    </section>
+
+    <!-- Reading goal -->
+
+    <section class="glass-panel">
+
+        <div class="section-heading">
+            <span class="eyebrow">A NEW ADVENTURE</span>
+            <h2>☾ Reading Goal</h2>
+            <p>Every great journey begins with one page.</p>
+        </div>
+
+        <div class="goal-controls">
+
+            <label for="readingGoal">
+                How many books do you want to complete?
+            </label>
+
+            <input id="readingGoal"
+                   type="number"
+                   min="1"
+                   max="10000"
+                   value="12">
+
+            <button id="saveGoal" type="button">
+                Set my goal
+            </button>
+
+        </div>
+
+        <p id="goalText">
+            Start your reading adventure!
+        </p>
+
+        <div class="progress-track">
+            <div id="goalProgress" class="progress-fill"></div>
+        </div>
+
+    </section>
+
+    <!-- Add or edit book -->
+
+    <section id="addBook" class="glass-panel">
+
+        <div class="section-heading">
+            <span class="eyebrow">EXPAND YOUR LIBRARY</span>
+            <h2 id="formTitle">✧ Add a Book</h2>
+            <p>Give a new story a place in your library.</p>
+        </div>
+
+        <form id="bookForm">
+
+            <div class="form-grid">
+
+                <label for="title">
+                    Book Title
+                    <input id="title"
+                           placeholder="Enter book title"
+                           required
+                           maxlength="150">
+                </label>
+
+                <label for="author">
+                    Author
+                    <input id="author"
+                           placeholder="Enter author name"
+                           required
+                           maxlength="100">
+                </label>
+
+                <label for="category">
+                    Genre
+                    <select id="category" required></select>
+                </label>
+
+                <label for="status">
+                    Reading Status
+
+                    <select id="status">
+                        <option value="WANT_TO_READ">
+                            Want to read
+                        </option>
+
+                        <option value="READING">
+                            Reading
+                        </option>
+
+                        <option value="COMPLETED">
+                            Completed
+                        </option>
+                    </select>
+
+                </label>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" class="primary-button">
+                    ✦ Save Book
+                </button>
+
+                <button type="button" id="cancel" hidden>
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+    </section>
+
+    <!-- Books -->
+
+    <section id="collection" class="glass-panel">
+
+        <div class="section-heading">
+            <span class="eyebrow">WORLDS WAITING TO BE DISCOVERED</span>
+            <h2>✦ Books</h2>
+            <p>Explore and organize your favorite stories.</p>
+        </div>
+
+        <div class="filters">
+
+            <input id="search"
+                   type="search"
+                   placeholder="Search by title or author..."
+                   aria-label="Search books">
+
+            <select id="filterCategory" aria-label="Filter by genre">
+                <option value="ALL">All genres</option>
+            </select>
+
+            <select id="filterStatus" aria-label="Filter by status">
+
+                <option value="ALL">All statuses</option>
+                <option value="WANT_TO_READ">Want to read</option>
+                <option value="READING">Reading</option>
+                <option value="COMPLETED">Completed</option>
+
+            </select>
+
+            <select id="sortBooks" aria-label="Sort books">
+
+                <option value="NEWEST">Recently added</option>
+                <option value="TITLE_ASC">Title A-Z</option>
+                <option value="TITLE_DESC">Title Z-A</option>
+                <option value="AUTHOR">By author</option>
+                <option value="RATING">Highest rated</option>
+
+            </select>
+
+        </div>
+
+        <div class="collection-actions">
+
+            <button id="favoritesOnly" type="button">
+                ♡ Favorites
+            </button>
+
+            <button id="refresh" type="button">
+                ↻ Refresh
+            </button>
+
+            <span id="bookCount"></span>
+
+        </div>
+
+        <div id="books" class="book-grid"></div>
+
+        <div id="emptyState" class="empty-state" hidden>
+            <h3>Your library is waiting for magic</h3>
+            <p>No books match your selection.</p>
+        </div>
+
+    </section>
+
+    <!-- Inspirational quotes -->
+
+    <section class="quote-section">
+
+        <div class="quote-decoration">✧</div>
+
+        <p id="dailyQuote">
+            A new world begins with the turn of a page.
+        </p>
+
+        <button id="newQuote" type="button">
+            Another inspiration
+        </button>
+
+    </section>
+
+</main>
+
+<!-- Footer -->
+
+<footer>
+
+    <div class="footer-decoration">✧ ☾ ✧</div>
+
+    <h3>Enchanted Library</h3>
+
+    <p>Made by Liza and Aliya</p>
+
+    <small>Web Technologies | Midterm Project</small>
+
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
