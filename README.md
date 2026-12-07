@@ -1,50 +1,147 @@
-# Book Tracker
-A web application for readers to organize books by category and reading status. Demo records are fictional or public book metadata; no personal information is needed.
 
-## Team (replace placeholders with actual names and verified contributions)
-- Student 1: frontend and browser integration.
-- Student 2: REST controller, service and validation.
-- Student 3: database entities, repositories, summary and integration tests.
+# Enchanted Library
 
-## Setup (Windows PowerShell)
-Install JDK 21, Docker Desktop and Gradle 8.14.3 (or use IntelliJ IDEA Gradle integration to generate the wrapper). Open Docker Desktop and a terminal in this project. Set a local password; do not commit it.
+## Project Description
+
+Enchanted Library is a web application for managing books
+and tracking reading progress.
+
+Web Technologies Midterm Project.
+
+## Team Members
+
+- Liza
+- Aliya
+
+## Main Features
+
+- Add, edit and delete books
+- Search by title and author
+- Filter books by genre and reading status
+- Sort books
+- Favorite books and star ratings
+- Reading statistics and progress
+- Personal reading goals
+- Magical dark interface
+
+## Technologies
+
+- HTML
+- CSS
+- JavaScript
+- Java 21
+- Spring Boot
+- Spring Data JPA
+- PostgreSQL
+- Docker
+- Gradle
+- GitHub
+
+## Architecture
+
+Browser -> REST API -> Controller -> Service
+-> Repository -> PostgreSQL
+
+## Database
+
+The database contains two related tables:
+
+Books:
+- id (Primary Key)
+- title
+- author
+- status
+- category_id (Foreign Key)
+
+Categories:
+- id (Primary Key)
+- name
+
+Relationship: One-to-Many.
+One category can contain multiple books.
+
+## REST API
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /api/books | Get all books |
+| GET | /api/categories | Get categories |
+| POST | /api/books | Create a book |
+| PUT | /api/books/{id} | Update a book |
+| DELETE | /api/books/{id} | Delete a book |
+
+Example POST request to /api/books:
+
+```json
+{
+  "title": "The Hobbit",
+  "author": "J.R.R. Tolkien",
+  "categoryId": 2,
+  "status": "READING"
+}
+```
+
+## How to Run
+
+Requirements:
+- Java 21
+- Docker Desktop
+
+Open PowerShell in the project directory:
+
 ```powershell
-$env:DB_USER = 'book_user'
-$env:DB_PASSWORD = Read-Host 'Local database password'
+$env:DB_USER = "book_user"
+$env:DB_PASSWORD = Read-Host "Database password"
 docker compose up -d
-gradle wrapper --gradle-version 8.14.3
 .\gradlew.bat bootRun
 ```
-The generated wrapper files (including jar) must be committed to GitHub. Open http://localhost:8081. Use the same environment variables on every restart. Optional DB_URL defaults to jdbc:postgresql://localhost:5434/book_db. Docker volume book_data persists records. Do not run docker compose down -v unless intentionally deleting data.
 
-## Architecture and data model
-Browser fetch -> Controller -> Service -> JPA repositories -> PostgreSQL. Category(id PK, name unique) has many Books(id PK, title, author, status, category_id FK). Each Book belongs to one Category. Four categories are seeded on startup. Books are not reseeded.
+Open the application:
 
-## API
-| Method | Path | Success |
-|---|---|---|
-| GET | /api/books | 200 |
-| GET | /api/books/{id} | 200 |
-| POST | /api/books | 201 |
-| PUT | /api/books/{id} | 200 |
-| DELETE | /api/books/{id} | 204 |
-| GET | /api/categories | 200 |
-| GET | /api/summary | 200 |
+http://localhost:8081
 
-Sample POST or PUT JSON (replace categoryId with an actual ID from GET /api/categories):
-```json
-{"title":"Demo Book","author":"Example Author","categoryId":1,"status":"READING"}
-```
-Invalid fields or unknown categories return 400; missing books return 404. Status is an enum. Summary counts all books by status on the server and displays labeled totals in the UI. Secrets are supplied via environment variables. No login; local educational demo only.
+## Data Storage
 
-## Manual verification (not yet executed)
-1. GET /api/categories, then create a demo book in the UI.
-2. Edit status to Completed and confirm the summary updates.
-3. Stop Spring Boot (Ctrl+C), start it again, refresh and verify the book remains.
-4. Delete the book and confirm it disappears and the summary updates.
-5. Test invalid POST with empty title; expect 400. Test unknown ID; expect 404.
-6. Stop backend and click Refresh in the open browser; verify readable error feedback.
-7. Inspect PostgreSQL with `docker compose exec db psql -U book_user -d book_db` then `SELECT * FROM categories;` and `SELECT * FROM books;`.
+Database: book_db
+PostgreSQL port: 5434
+Application port: 8081
 
-## Sources and assistance
-Spring Boot documentation: https://docs.spring.io/spring-boot/ ; PostgreSQL documentation: https://www.postgresql.org/docs/ ; Gradle documentation: https://docs.gradle.org/ . Initial code and documentation generated with ChatGPT; disclose this if instructor permits AI assistance. Team must review, test and explain their actual contributions. No previous lab source files were copied into this draft.
+Books and categories are stored in PostgreSQL.
+The Docker volume provides persistent database storage.
+
+Favorites, ratings and reading goals are stored
+in browser LocalStorage.
+
+## Data Visualization
+
+The application calculates:
+
+- Total number of books
+- Books to read
+- Currently reading books
+- Completed books
+- Reading progress percentage
+
+## Security and Validation
+
+Required fields are validated.
+Database credentials use environment variables.
+The application handles invalid requests and API errors.
+
+## Team Contributions
+
+- **Aliya — UI/UX Design:** Website design, visual appearance, HTML and CSS, layout, colors, animations and decorative elements.
+- **Liza — Application Functionality:** JavaScript functionality, Spring Boot REST API integration, CRUD operations, PostgreSQL connection, search, filters and reading statistics.
+
+## Sources and Assistance
+
+- Spring Boot documentation
+- PostgreSQL documentation
+- MDN Web Docs
+- Previous Web Technologies laboratory exercises
+- ChatGPT assistance with implementation and documentation
+
+## Conclusion
+
+Enchanted Library demonstrates the integration of
+a web interface, REST API and relational database.
